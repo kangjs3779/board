@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- 에러 메시지 프래그먼트 -->
+    <div th:fragment="error-message" th:if="${errorMessage}" class="alert alert-error">
+        <span th:text="${errorMessage}"></span>
+    </div>
+    
+    <!-- 성공 메시지 프래그먼트 -->
+    <div th:fragment="success-message" th:if="${successMessage}" class="alert alert-success">
+        <span th:text="${successMessage}"></span>
+    </div>
+    
+    <!-- 통합 메시지 프래그먼트 (에러 + 성공) -->
+    <div th:fragment="messages">
+        <div th:replace="fragments/alert :: error-message"></div>
+        <div th:replace="fragments/alert :: success-message"></div>
+    </div>
+</body>
+</html>

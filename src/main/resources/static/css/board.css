@@ -1,0 +1,98 @@
+/* --------------------------게시판 목록 페이지 start-------------------------- */
+/* 게시판 테이블 */
+.board-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background: white;
+}
+
+.board-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+}
+
+.board-table th {
+    padding: 15px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.board-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 14px;
+}
+
+.board-table tbody tr:hover {
+    background-color: #f8f9ff;
+    transition: background-color 0.2s;
+}
+
+/* 제목 셀 스타일 */
+.title-cell a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.title-cell a:hover {
+    color: #667eea;
+    text-decoration: underline;
+}
+
+/* 게시글이 없을 때 */
+.no-data {
+    text-align: center;
+    padding: 40px !important;
+    color: #999;
+    font-size: 16px;
+}
+
+/* --------------------------게시판 목록 페이지 end-------------------------- */
+
+/* --------------------------게시판 상세, 수정, 생성 페이지 start-------------------------- */
+/* 게시글 작성 폼 스타일 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 200px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+/* --------------------------게시판 상세, 수정, 생성 페이지 end-------------------------- */

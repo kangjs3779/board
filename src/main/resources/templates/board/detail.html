@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head th:replace="~{layout/base :: head}">
+    <title layout:fragment="title">게시글 상세</title>
+    <th:block layout:fragment="head-extra">
+        <link rel="stylesheet" th:href="@{/css/board.css}">
+    </th:block>
+</head>
+<body>
+    <div layout:fragment="content" class="container">
+        <h2 class="title">게시글 상세</h2>
+        
+        <div th:replace="fragments/alert :: messages"></div>
+        
+        <div class="form-group">
+            <label for="title">제목</label>
+            <input type="text" id="title" name="title" readonly th:value="${board.title}">
+        </div>
+
+        <div class="form-group">
+            <label for="reg_date">작성일자</label>
+            <input type="text" id="reg_date" name="regDateTime" readonly th:value="${board.regDateTime}">
+        </div>
+        
+        <div class="form-group">
+            <label for="content">내용</label>
+            <textarea id="content" name="content" 
+                        readonly
+                        rows="10"
+                        th:text="${board.content}">
+            </textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="login-id">작성자</label>
+            <input type="text" id="login-id" name="loginId" readonly th:value="${board.loginId}">
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn" onclick="location.href='/board/list'">목록</button>
+            <a type="button" class="btn" th:href="@{/board/modify/{id}(id=${board.boardIdx})}">수정</a>   
+            <a type="button" class="btn btn-secondary" th:href="@{/board/delete/{id}(id=${board.boardIdx})}">삭제</a>
+        </div>
+    </div>
+</body>
+</html>
