@@ -11,6 +11,7 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "Member")
 @Getter
+@Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
 @Builder

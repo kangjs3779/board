@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+
+    <head th:replace="~{layout/base :: head}">
+        <title layout:fragment="title">마이페이지</title>
+        <th:block layout:fragment="head-extra">
+            <link rel="stylesheet" th:href="@{/css/member.css}">
+        </th:block>
+    </head>
+<body>
+    <div layout:fragment="content" class="container">
+        <h2 class="title">마이페이지</h2>
+        
+        <div th:replace="fragments/alert :: messages"></div>
+        <div class="form-group">
+            <label for="loginId">아이디</label>
+            <input type="text" id="loginId" name="loginId" 
+                    placeholder="아이디를 입력하세요" readonly autofocus
+                    th:value="${member.loginId}">
+        </div>
+        
+        <div class="form-group">
+            <label for="memberName">이름</label>
+            <input type="text" id="memberName" name="memberName" 
+                    placeholder="이름을 입력하세요" readonly
+                    th:value="${member.memberName}">
+        </div>
+        
+        <div class="form-group">
+            <label for="birthDate">생년월일</label>
+            <input type="date" id="birthDate" name="birthDate" readonly
+                    th:value="${member.birthDate}">
+        </div>
+        
+        <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" 
+                    placeholder="example@email.com" readonly
+                    th:value="${member.email}">
+        </div>
+        
+        <div class="btn-group">
+            <button type="button" class="btn" onclick="location.href='/member/modify'">수정</button>
+            <button type="button" class="btn btn-secondary" onclick="location.href='/board/list'">취소</button>
+        </div>
+    </div>
+
+    <script layout:fragment="script-extra" th:src="@{/js/member.js}"></script>
+</body>
+</html>

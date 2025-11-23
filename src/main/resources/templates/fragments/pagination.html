@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <div th:fragment="pagination" class="pagination">
+        <!-- 이전 페이지 버튼 -->
+        <button type="button" 
+                class="page-btn"
+                th:disabled="${!boardPage.hasPrevious()}"
+                th:onclick="${boardPage.hasPrevious()} ? 'location.href=\'/board/list?page=' + ${boardPage.number} + '\'' : ''"
+                th:classappend="${!boardPage.hasPrevious()} ? 'disabled' : ''">
+            &lt;
+        </button>
+        
+        <!-- 페이지 번호 버튼 -->
+        <span th:each="pageNum : ${#numbers.sequence(1, boardPage.totalPages)}">
+            <button type="button" 
+                    class="page-btn"
+                    th:classappend="${pageNum == boardPage.number + 1} ? 'active' : ''"
+                    th:onclick="'location.href=\'/board/list?page=' + ${pageNum} + '\''"
+                    th:text="${pageNum}">
+            </button>
+        </span>
+        
+        <!-- 다음 페이지 버튼 -->
+        <button type="button" 
+                class="page-btn"
+                th:disabled="${!boardPage.hasNext()}"
+                th:onclick="${boardPage.hasNext()} ? 'location.href=\'/board/list?page=' + ${boardPage.number + 2} + '\'' : ''"
+                th:classappend="${!boardPage.hasNext()} ? 'disabled' : ''">
+            &gt;
+        </button>
+    </div>
+</body>
+</html>

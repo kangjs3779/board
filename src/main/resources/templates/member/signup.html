@@ -6,7 +6,7 @@
     <head th:replace="~{layout/base :: head}">
         <title layout:fragment="title">회원가입</title>
         <th:block layout:fragment="head-extra">
-            <link rel="stylesheet" th:href="@{/css/signup.css}">
+            <link rel="stylesheet" th:href="@{/css/member.css}">
         </th:block>
     </head>
 <body>
@@ -61,11 +61,13 @@
                         th:value="${form.email}">
             </div>
             
-            <button type="submit" class="btn-signup">가입하기</button>
-            <button type="button" class="btn-cancel" onclick="location.href='/login'">취소</button>
+            <div class="btn-group">
+                <button type="submit" class="btn">가입하기</button>
+                <button type="button" class="btn btn-secondary" onclick="location.href='/login'">취소</button>
+            </div>
         </form>
     </div>
 
-    <script th:src="@{/js/signup.js}"></script>
+    <script layout:fragment="script-extra" th:src="@{/js/member.js}"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <head th:replace="~{layout/base :: head}">
     <title layout:fragment="title">로그인</title>
     <th:block layout:fragment="head-extra">
-        <link rel="stylesheet" th:href="@{/css/login.css}">
+        <link rel="stylesheet" th:href="@{/css/member.css}">
     </th:block>
 </head>
 <body>
@@ -29,7 +29,11 @@
             </div>
             
             <button type="submit" class="btn-login">로그인</button>
-            <button type="button" class="btn-signup" onclick="location.href='/member/signup'">회원가입</button>
+
+            <div class="btn-group">
+                <button type="button" class="btn" onclick="location.href='/member/signup'">회원가입</button>
+                <button type="button" class="btn" onclick="location.href='/member/findLoginInfo'">아이디/비밀번호 찾기</button>
+            </div>
         </form>
     </div>
 </body>

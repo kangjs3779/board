@@ -13,6 +13,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.time.format.DateTimeFormatter;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 /**
  * 게시판 서비스
@@ -29,15 +33,20 @@ public class BoardService {
      * @return 게시판 목록 DTO 리스트
      */
     @Transactional(readOnly = true)
-    public List<BoardListResponseDto> getBoardList() {
-        List<Board> boards = boardRepository.findAll();
+    public Page<BoardListResponseDto> getBoardList(int page) {
+        // 페이지 번호 유효성 검증
+        if (page < 1) {
+            page = 1;
+        }
         
-        return boards.stream()
-                .map(board -> BoardListResponseDto.builder()
-                        .boardIdx(board.getBoardIdx())
-                        .title(board.getTitle())
-                        .build())
-                .collect(Collectors.toList());
+        Pageable pageable = PageRequest.of(page - 1, 1, Sort.by("regDateTime").descending());
+        
+        Page<Board> boardPage = boardRepository.findAllByOrderByRegDateTimeDesc(pageable);
+        
+        return boardPage.map(board -> BoardListResponseDto.builder()
+                .boardIdx(board.getBoardIdx())
+                .title(board.getTitle())
+                .build());
     }
 
     /**
@@ -51,13 +60,19 @@ public class BoardService {
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
         
         // 게시글 저장
-        boardRepository.save(Board.builder()
-            .title(boardDto.getTitle())
-            .content(boardDto.getContent())
-            .memberIdx(member.getMemberIdx())
-            .regDateTime(LocalDateTime.now())
-            .modiDateTime(LocalDateTime.now())
-            .build());
+        Board board = Board.builder()
+                .title(boardDto.getTitle())
+                .content(boardDto.getContent())
+                .memberIdx(member.getMemberIdx())
+                .regDateTime(LocalDateTime.now())
+                .modiDateTime(LocalDateTime.now())
+                .build();
+
+        if (board == null) {
+            throw new IllegalStateException("게시글 생성에 실패했습니다.");
+        }
+        
+        boardRepository.save(board);
     }
 
     /**
@@ -94,5 +109,20 @@ public class BoardService {
         board.setTitle(boardDto.getTitle());
         board.setContent(boardDto.getContent());
         board.setModiDateTime(LocalDateTime.now());
+    }
+
+    /**
+     * 게시글 삭제
+     * @param id 게시글 식별자
+     */
+    @Transactional
+    public void deleteBoard(Long id) {
+        // 게시글 존재 여부 체크
+        if (!boardRepository.existsById(id)) {
+            throw new IllegalArgumentException("존재하지 않는 게시글입니다.");
+        }
+
+        // 게시글 삭제
+        boardRepository.deleteById(id);
     }
 }

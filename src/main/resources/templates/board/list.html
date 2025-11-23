@@ -10,10 +10,11 @@
 </head>
 <body>
     <div layout:fragment="content" class="container">
-        <div class="logout-container" sec:authorize="isAuthenticated()">
+        <div class="user-menu-container" sec:authorize="isAuthenticated()">
             <form th:action="@{/logout}" method="post" style="display: inline;">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                <button type="submit" class="btn">로그아웃</button>
+                <button type="button" class="btn" onclick="location.href='/member/mypage'">마이페이지</button>
+                <button type="submit" class="btn btn-secondary">로그아웃</button>
             </form>
         </div>
 
@@ -52,15 +53,7 @@
             <button type="button" class="btn" onclick="location.href='/board/write'">글쓰기</button>
         </div>
         
-        <div class="pagination">
-            <button type="button" class="page-btn">이전</button>
-            <span class="page-numbers">
-                <a href="#" class="active">1</a>
-                <a href="#">2</a>
-                <a href="#">3</a>
-            </span>
-            <button type="button" class="page-btn">다음</button>
-        </div>
+        <div th:replace="fragments/pagination :: pagination"></div>
     </div>
 </body>
 </html>

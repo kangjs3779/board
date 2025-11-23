@@ -1,9 +1,12 @@
 package com.board.board.service;
 
+import com.board.board.dto.MemberResponseDto;
 import com.board.board.dto.SignupRequestDto;
 import com.board.board.entity.Member;
 import com.board.board.exception.member.DuplicateIdException;
 import com.board.board.repository.MemberRepository;
+
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -63,15 +66,41 @@ public class MemberService {
         // DB에 저장
         memberRepository.save(member);
     }
-    
+
     /**
-     * loginId로 회원 조회
-     * @param loginId 조회할 로그인 ID
-     * @return Member 엔티티 (없으면 null)
+     * 회원 정보 조회
+     * @param loginId 조회할 회원 로그인 ID
+     * @return MemberResponseDto 회원 정보
      */
     @Transactional(readOnly = true)
-    public Member findByLoginId(String loginId) 
-    {
-        return memberRepository.findByLoginId(loginId).orElse(null);
+    public MemberResponseDto getMemberInfo(String loginId) {
+        // 회원 정보 조회
+        Member member = memberRepository.findByLoginId(loginId)
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
+
+        // 회원 정보 반환
+        return MemberResponseDto.builder()
+                .memberIdx(member.getMemberIdx())
+                .loginId(member.getLoginId())
+                .memberName(member.getMemberName())
+                .birthDate(member.getBirthDate())
+                .email(member.getEmail())
+                .build();
+    }
+
+    /**
+     * 회원 정보 수정
+     * @param memberDto 회원 정보 수정 요청 데이터
+     */
+    @Transactional
+    public void updateMemberInfo(MemberResponseDto memberDto, String loginId) {
+        // 회원 정보 수정
+        Member member = memberRepository.findByLoginId(loginId)
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
+
+        // 회원 정보 수정
+        member.setMemberName(memberDto.getMemberName());
+        member.setBirthDate(memberDto.getBirthDate());
+        member.setEmail(memberDto.getEmail());
     }
 }

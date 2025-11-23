@@ -51,6 +51,7 @@ body {
     animation: fadeOut 0.5s ease-out 3s forwards;
 }
 
+/* 알림 메세지 애니메이션 */
 @keyframes fadeOut {
     to {
         opacity: 0;
@@ -69,7 +70,7 @@ body {
 }
 
 .btn {
-    padding: 8px 16px;
+    padding: 8px 8px;
     background: white;
     color: #667eea;
     border: none;
@@ -100,54 +101,32 @@ body {
 }
 
 .page-btn {
-    padding: 8px 15px;
+    padding: 8px 8px;
     background: white;
     color: #667eea;
-    border: 2px solid #667eea;
+    border: none;
     border-radius: 5px;
-    font-size: 14px;
+    font-size: 10px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
+    text-decoration: none;
 }
 
 .page-btn:hover {
-    background: #f8f9ff;
+    background: #667eea;
+    color: white;
     transform: translateY(-2px);
 }
 
-.page-numbers {
-    display: flex;
-    gap: 5px;
-}
-
-.page-numbers a {
-    padding: 8px 12px;
-    background: white;
-    color: #667eea;
-    border: 2px solid #667eea;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.2s;
-}
-
-.page-numbers a:hover {
-    background: #f8f9ff;
-}
-
-.page-numbers a.active {
+.page-btn.active {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    border-color: #667eea;
 }
 
-/* 페이지네이션 */
-
-/* 로그아웃 버튼 */
-.logout-container {
+/* 유저 메뉴 버튼 */
+.user-menu-container {
     position: absolute;
-    top: 5%;
-    right: 2%;
+    top: 2%;
+    right: 3%;
 }
